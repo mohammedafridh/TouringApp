@@ -6,6 +6,7 @@ import ResponsiveNav from "@/components/Common/Navbar/ResponsiveNav";
 import Footer from "@/components/Common/Footer/Footer";
 import ScrollToTop from "@/components/Helper/ScrollToTop";
 import { Toaster } from 'react-hot-toast'
+import { AuthProvider } from "@/context/AuthContext";
 
 
 const font = Poppins({
@@ -25,10 +26,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${font.className} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <ResponsiveNav />
-        {children}
-        <Toaster position="top-center" />
-        <Footer />
+        <AuthProvider>
+          <ResponsiveNav />
+          {children}
+          <Toaster position="top-center" />
+          <Footer />
+        </AuthProvider>
         <ScrollToTop />
       </body>
     </html>

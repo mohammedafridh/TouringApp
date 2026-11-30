@@ -19,7 +19,7 @@ const SignIn = () => {
         <Image src='/images/login/loginImage.jpg' alt='signIn-image'
           fill
           sizes='100vw'
-          quality={100}
+          quality={75}
           priority
           className='object-cover' />
       </div>

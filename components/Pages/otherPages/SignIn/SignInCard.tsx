@@ -1,8 +1,12 @@
-import React from 'react'
+'use client'
+
+import React, { useEffect, useState } from 'react'
 import { useForm, FormProvider, useFormContext } from "react-hook-form"
 import { z as zod } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { FieldError } from '@/components/Helper/FieldError'
+import { useAuth } from '@/context/AuthContext'
+import { useRouter } from 'next/navigation'
 
 type Props = {
     closeSignInCard: () => void
@@ -19,9 +23,14 @@ type SearchFormValues = zod.infer<typeof SearchSchema>
 
 const SignInCard = ({ closeSignInCard }: Props) => {
 
+    const [loading, setLoading] = useState(false)
+    const { refreshUser } = useAuth()
+
+    const router = useRouter()
+
     const initialValues = {
-        email: '',
-        password: ''
+        email: 'admin@gmail.com',
+        password: 'SriLanka@123'
     }
 
     const methods = useForm<SearchFormValues>({
@@ -32,7 +41,34 @@ const SignInCard = ({ closeSignInCard }: Props) => {
     const { handleSubmit, reset, setValue, getValues, watch, register, formState: { errors } } = methods;
 
     const onSubmit = async (data: SearchFormValues) => {
-        console.log('vals', getValues())
+        try {
+            setLoading(true)
+
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify(data)
+            })
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                alert(result.message);
+                return;
+            }
+            reset(initialValues);
+            await refreshUser();
+            router.push('/')
+            alert('Login successful!');
+        } catch (error) {
+            console.error('Login error:', error);
+            alert('Something went wrong!');
+        } finally {
+            setLoading(false);
+        }
     }
 
     return (
@@ -49,7 +85,7 @@ const SignInCard = ({ closeSignInCard }: Props) => {
             <FormProvider {...methods}>
                 <form onSubmit={handleSubmit(onSubmit)}>
                     <div className='px-2 md:px-8 flex items-center justify-center'>
-                        <div className='bg-white/20 backdrop-blur-md border border-white/30 shadow-xl w-full md:w-[90%] lg:w-[80%] xl:w-[70%] p-8 flex flex-col items-center justify-center rounded-lg'>
+                        <div className='bg-white/20 backdrop-blur-md border border-white/30 shadow-xl w-full md:w-[90%] lg:w-[80%] xl:w-[60%] p-8 flex flex-col items-center justify-center rounded-lg'>
                             <h1 className='text-4xl font-bold text-white mb-12'>SIGN IN</h1>
 
                             <div className='flex flex-col space-y-4 w-full items-center'>
@@ -59,7 +95,7 @@ const SignInCard = ({ closeSignInCard }: Props) => {
                                         {...register("email")}
                                         type="email"
                                         placeholder='Email *'
-                                        className='text-sm border-none outline-none w-full bg-white p-2 rounded-sm' />
+                                        className='text-xs border-none outline-none w-full bg-white p-2 rounded-sm' />
                                 </div>
                                 <div className='w-full'>
                                     <FieldError message={errors.password?.message as string} />
@@ -67,10 +103,10 @@ const SignInCard = ({ closeSignInCard }: Props) => {
                                         {...register("password")}
                                         type="password"
                                         placeholder='Password *'
-                                        className='text-sm border-none outline-none w-full bg-white p-2 rounded-sm' />
+                                        className='text-xs border-none outline-none w-full bg-white p-2 rounded-sm' />
                                 </div>
 
-                                <button className='m-4 uppercase w-fit transition-all duration-300 text-xl font-semibold hover:bg-blue-800 bg-blue-600 text-white py-2 px-4 rounded-lg cursor-pointer'>Sign In</button>
+                                <button className='m-4 uppercase w-fit transition-all duration-300 text-lg font-semibold hover:bg-blue-800 bg-blue-600 text-white py-2 px-4 rounded-lg cursor-pointer'>Sign In</button>
 
                                 <p className='text-sm md:text-base text-gray-300'>Dont have an account?
                                     <span className='font-semibold cursor-pointer text-white' onClick={closeSignInCard}> SIGN UP</span>
