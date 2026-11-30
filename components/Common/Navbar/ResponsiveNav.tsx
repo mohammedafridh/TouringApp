@@ -16,7 +16,7 @@ const ResponsiveNav = () => {
   return (
     <div>
         <Nav openNav={handleNavShow} user={user} isAuthenticated={isAuthenticated} logout={logout}/>
-        <MobileNav showNav={showNav} closeNav={handleNavClose}/>
+        <MobileNav showNav={showNav} closeNav={handleNavClose} user={user} isAuthenticated={isAuthenticated} logout={logout}/>
     </div>
   )
 }

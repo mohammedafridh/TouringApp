@@ -2,15 +2,39 @@ import { navLinks } from '@/constant/constant'
 import Link from 'next/link'
 import React from 'react'
 import { CgClose } from 'react-icons/cg'
+import { useRouter } from 'next/navigation'
+import toast from 'react-hot-toast';
 
-type Props = {
-    showNav:boolean,
-    closeNav:()=>void
+type User = {
+    id: number;
+    name: string;
+    email: string;
 }
 
-const MobileNav = ({showNav,closeNav}:Props) => {
+type Props = {
+    showNav: boolean,
+    closeNav: () => void,
+    logout: () => void,
+    user: User | null,
+    isAuthenticated: boolean
+}
 
-const viewNav = showNav?"translate-x-0":"translate-x-[-100%]"
+const MobileNav = ({ showNav, closeNav, user, isAuthenticated,logout }: Props) => {
+
+    const viewNav = showNav ? "translate-x-0" : "translate-x-[-100%]"
+
+    const router = useRouter()
+
+     const logoutHandler = async () => {
+        try {
+            await logout()
+            toast.success('Logout Successful!')
+            closeNav()
+            router.refresh()
+        } catch (err) {
+            toast.error('Something went wrong!')
+        }
+    }
 
     return (
         <div>
@@ -28,6 +52,14 @@ const viewNav = showNav?"translate-x-0":"translate-x-[-100%]"
 
                 {/* close button */}
                 <CgClose onClick={closeNav} className='absolute cursor-pointer top-[1.4rem] right-[1.4rem] sm:w-8 sm:h-8 w-6 h-6' />
+
+                {isAuthenticated &&
+                    <div className='flex items-center justify-between bg-black px-6 py-4 absolute bottom-0 w-full'>
+                        <h1 className='font-semibold text-base'>{user?.name}</h1>
+                        <button onClick={logoutHandler} className='p-2 bg-gray-700 rounded-sm text-sm'>Log Out</button>
+                    </div>
+                }
+
             </div>
         </div>
     )

@@ -7,6 +7,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { FieldError } from '@/components/Helper/FieldError'
 import { useAuth } from '@/context/AuthContext'
 import { useRouter } from 'next/navigation'
+import toast from 'react-hot-toast';
 
 type Props = {
     closeSignInCard: () => void
@@ -56,16 +57,16 @@ const SignInCard = ({ closeSignInCard }: Props) => {
             const result = await response.json();
 
             if (!response.ok) {
-                alert(result.message);
+                toast.error(result.message);
                 return;
             }
             reset(initialValues);
             await refreshUser();
             router.push('/')
-            alert('Login successful!');
+            toast.success('Login successful!');
         } catch (error) {
             console.error('Login error:', error);
-            alert('Something went wrong!');
+            toast.error('Something went wrong!');
         } finally {
             setLoading(false);
         }

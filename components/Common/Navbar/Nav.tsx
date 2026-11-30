@@ -9,6 +9,7 @@ import { TbAirBalloon } from 'react-icons/tb'
 import { useRouter } from 'next/navigation'
 import { UserRound } from 'lucide-react'
 import { IoMdArrowDropdown } from "react-icons/io";
+import toast from 'react-hot-toast';
 
 type User = {
     id: number;
@@ -64,10 +65,11 @@ const Nav = ({ openNav, user, isAuthenticated, logout }: Props) => {
     const logoutHandler = async () => {
         try {
             await logout()
+            toast.success('Logout Successful!')
             setViewDrop(false)
             router.refresh()
         } catch (err) {
-            alert('Something went wrong!')
+            toast.error('Something went wrong!')
             setViewDrop(false)
         }
     }
