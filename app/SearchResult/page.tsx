@@ -28,7 +28,7 @@ const SearchResultContent = async ({ searchParams }: Props) => {
 
 const Page = ({ searchParams }: Props) => {
   return (
-    <div className='mt-[12vh]'>
+    <div className='mt-[10vh] md:mt-[12vh]'>
       <Suspense fallback={<div>Loading search results...</div>}>
         <SearchResultContent searchParams={searchParams} />
       </Suspense>
