@@ -82,7 +82,7 @@ const SearchResult = ({ searchValues }: Props) => {
         </div>
       </div>
 
-      <div className='w-[80%] mx-auto mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>
+      <div className='w-[80%] mx-auto mt-8 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>
         {searchCardData.map((search, index) => (
           <div key={index}>
             <SearchCard data={search} isAuthenticated={isAuthenticated} />
