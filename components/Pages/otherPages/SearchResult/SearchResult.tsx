@@ -1,27 +1,96 @@
-import SectionHeading from '@/components/Helper/SectionHeading'
+'use client'
+import Image from 'next/image';
 import React from 'react'
+import { FaCalendarWeek } from 'react-icons/fa';
+import { FaUserGroup } from "react-icons/fa6";
+import SearchCard from './SearchCard';
+import { searchCardData } from '@/data/data';
+import { useAuth } from '@/context/AuthContext';
 
-// type Props = {
-//   values: {
-//     name: string,
-//     startDate: string,
-//     endDate: string,
-//     guests: string
-//   }
-// }
+type SearchValues = {
+  name: string;
+  startDate: string;
+  endDate: string;
+  guests: number;
+};
 
-const SearchResult = () => {
+type Props = {
+  searchValues: SearchValues;
+};
 
-  // console.log('name', values.name)
+
+const SearchResult = ({ searchValues }: Props) => {
+
+  const getNumberOfDays = () => {
+    const start = new Date(searchValues.startDate)
+    const end = new Date(searchValues.endDate)
+
+    const timeDiff = end.getTime() - start.getTime()
+
+    const days = timeDiff / (1000 * 60 * 60 * 24)
+
+    return days
+  }
+
+  const {isAuthenticated,user} = useAuth()
 
   return (
     <div>
-      <SectionHeading heading={`Welcome`} subHeading='Here are your necessary details' />
+      {/* image container */}
+      <div className='relative'>
+        <div className='hidden md:block md:w-full'>
+          <Image
+            src='/images/searchImg2.png'
+            alt=''
+            width={1920}
+            height={500}
+            quality={95}
+            className='object-cover [mask-image:linear-gradient(to_right,transparent,black_60%)] md:w-[30%] lg:w-[40%] xl:w-[45%] h-full absolute right-0'
+          />
+        </div>
 
-      <div className='w-[80%] md:w-[80%] mx-auto py-16'>
-        <p className='text-sm md:text-base font-semibold'>For a tour of 5 days with 5 guests we recommend you choosing a mini van. Below are the available options for you.
-          select one and proceed your booking. </p>
+        {/* Text container */}
+        <div className='w-[80%] mx-auto space-y-4 pt-20'>
+          <div>
+            <h1 className='text-xl sm:text-3xl font-bold text-blue-950'>Welcome {isAuthenticated ? user?.name : searchValues.name}</h1>
+            <p className='text-gray-700 mt-1 font-medium sm:text-base text-sm'>Here are your necessary details</p>
+          </div>
+
+          {/* Search Details */}
+          <div className='bg-blue-100 py-2 px-2 rounded-sm grid grid-cols-1 md:grid-cols-[max-content_max-content] w-fit gap-2 items-center'>
+            <div className='flex items-center space-x-4 px-4 w-fit md:border-r-1 border-gray-400'>
+              <FaCalendarWeek className='text-blue-600 w-4 h-4' />
+              <div>
+                <p className='text-xs md:text-sm text-gray-700 font-normal'>Travel Date</p>
+                <div className='flex gap-2 items-center'>
+                  <p className='text-xs md:text-sm font-bold'>{searchValues.startDate} - {searchValues.endDate} </p>
+                  <span className='text-blue-600 text-xs md:text-sm font-bold'>({getNumberOfDays()} Days)</span>
+                </div>
+              </div>
+            </div>
+
+            <div className='flex gap-4 items-center px-4 w-fit'>
+              <FaUserGroup className='text-blue-600 w-4 h-4' />
+              <div>
+                <p className='text-xs md:text-sm text-gray-700 font-normal'>Guests</p>
+                <p className='text-xs md:text-sm font-bold'>{searchValues.guests} Guests </p>
+              </div>
+            </div>
+          </div>
+
+          <p className='mt-8 lg:text-sm xl:text-base text-xs font-semibold'>Below are the available options for you. Select one and proceed your booking</p>
+        </div>
       </div>
+
+      <div className='w-[80%] mx-auto mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>
+        {searchCardData.map((search, index) => (
+          <div key={index} data-aos="fade-right" data-aos-anchor-placement="top-center" data-aos-delay={`${index*100}`}>
+            <SearchCard data={search} isAuthenticated={isAuthenticated} />
+          </div>
+        ))}
+      </div>
+
+      <div className='w-[80%] mx-auto mt-12 pt-0.5 border-t border-gray-500'></div>
     </div>
   )
 }

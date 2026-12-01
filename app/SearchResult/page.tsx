@@ -1,12 +1,39 @@
-import SearchResult from '@/components/Pages/otherPages/SearchResult/SearchResult'
-import React from 'react'
+import SearchResult from '@/components/Pages/otherPages/SearchResult/SearchResult';
+import React, { Suspense } from 'react';
 
-const page = () => {
+type Props = {
+  searchParams: Promise<{
+    name?: string;
+    startDate?: string;
+    endDate?: string;
+    guests?: string;
+  }>;
+};
 
+const SearchResultContent = async ({ searchParams }: Props) => {
+
+  const params = await searchParams;
+
+  const searchValues = {
+    name: params.name ?? '',
+    startDate: params.startDate ?? '',
+    endDate: params.endDate ?? '',
+    guests: Number(params.guests ?? 1),
+  };
 
   return (
-    <div className='mt-[12vh] py-20'><SearchResult/></div>
-  )
-}
+    <SearchResult searchValues={searchValues} />
+  );
+};
 
-export default page
+const Page = ({ searchParams }: Props) => {
+  return (
+    <div className='mt-[12vh]'>
+      <Suspense fallback={<div>Loading search results...</div>}>
+        <SearchResultContent searchParams={searchParams} />
+      </Suspense>
+    </div>
+  );
+};
+
+export default Page;

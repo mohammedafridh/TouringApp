@@ -21,7 +21,7 @@ const SearchSchema = zod
         path: ['endDate'],
     })
 
-    type SearchFormValues = zod.infer<typeof SearchSchema>
+type SearchFormValues = zod.infer<typeof SearchSchema>
 
 
 const Hero = () => {
@@ -43,7 +43,14 @@ const Hero = () => {
     const { handleSubmit, reset, setValue, getValues, watch } = methods;
 
     const onSubmit = async (data: SearchFormValues) => {
-        console.log('vals', getValues())
+        const params = new URLSearchParams({
+            name: data.name,
+            startDate: data.startDate,
+            endDate: data.endDate,
+            guests: String(data.guests),
+        })
+
+        router.push(`/SearchResult?${params.toString()}`)
     }
 
     useEffect(() => {

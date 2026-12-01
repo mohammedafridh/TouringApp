@@ -72,22 +72,22 @@ export const hotelsData = [
 
 export const whyChooseData = [
   {
-    id:1,
-    title:"Best Price Gurantee",
-    image:"/images/bestPrice.jpeg",
-    subHeading:"We offer you the best rates today"
+    id: 1,
+    title: "Best Price Gurantee",
+    image: "/images/bestPrice.jpeg",
+    subHeading: "We offer you the best rates today"
   },
   {
-    id:2,
-    title:"Easy & Quick Booking",
-    image:"/images/easyBooking.png",
-    subHeading:"No more time wastes to book"
+    id: 2,
+    title: "Easy & Quick Booking",
+    image: "/images/easyBooking.png",
+    subHeading: "No more time wastes to book"
   },
   {
-    id:3,
-    title:"Customer Care 24/7",
-    image:"/images/customerCare.jpeg",
-    subHeading:"We offer you the best customer servive anytime"
+    id: 3,
+    title: "Customer Care 24/7",
+    image: "/images/customerCare.jpeg",
+    subHeading: "We offer you the best customer servive anytime"
   }
 ]
 
@@ -170,25 +170,64 @@ export const reviewData = [
   },
 ];
 
+export const searchCardData = [
+  {
+    id: 1,
+    vehicleType: "Mini Van",
+    guests:7,
+    ratings:4.7,
+    reviews:110,
+    pricePerDay:120,
+    image:'/images/vehicles/kdh.jpg'
+  },
+  {
+    id: 2,
+    vehicleType: "Sedan Car",
+    guests:4,
+    ratings:4.3,
+    reviews:95,
+    pricePerDay:90,
+    image:'/images/vehicles/prius.jpeg'
+  },
+  {
+    id: 3,
+    vehicleType: "SUV",
+    guests:6,
+    ratings:4.9,
+    reviews:80,
+    pricePerDay:110,
+    image:'/images/vehicles/prado.jpeg'
+  },
+  {
+    id: 4,
+    vehicleType: "Tour Bus",
+    guests:20,
+    ratings:4.6,
+    reviews:60,
+    pricePerDay:250,
+    image:'/images/vehicles/bus.jpeg'
+  }
+]
+
 export const newsData = [
   {
-    id:1,
-    desc:"Top 10 places to visit in Colombo",
-    image:"/images/Cmb.jpeg"
+    id: 1,
+    desc: "Top 10 places to visit in Colombo",
+    image: "/images/Cmb.jpeg"
   },
   {
-    id:2,
-    desc:"Top 10 places to visit in Kandy",
-    image:"/images/Kandy.jpeg"
+    id: 2,
+    desc: "Top 10 places to visit in Kandy",
+    image: "/images/Kandy.jpeg"
   },
   {
-    id:3,
-    desc:"Top 10 places to visit in Jaffna",
-    image:"/images/Jaffna.jpg"
+    id: 3,
+    desc: "Top 10 places to visit in Jaffna",
+    image: "/images/Jaffna.jpg"
   },
   {
-    id:4,
-    desc:"Top 10 places to visit in Galle",
-    image:"/images/Galle.jpeg"
+    id: 4,
+    desc: "Top 10 places to visit in Galle",
+    image: "/images/Galle.jpeg"
   },
 ]
