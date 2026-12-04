@@ -11,7 +11,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 
 const SearchSchema = zod
     .object({
-        location: zod.string().min(1, 'Location'),
+        location: zod.string().min(1, 'Location is required!'),
         startDate: zod.string().min(1, 'Start Date is required'),
         endDate: zod.string().min(1, 'End Date is required'),
         guests: zod.number().min(1, 'Guests is required'),
