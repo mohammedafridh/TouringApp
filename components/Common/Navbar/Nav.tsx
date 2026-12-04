@@ -82,7 +82,7 @@ const Nav = ({ openNav, user, isAuthenticated, logout }: Props) => {
                     <div className='bg-rose-500 w-10 h-10 rounded-full flex items-center justify-center flex-col'>
                         <GiSriLanka className='w-6 h-6 text-white' />
                     </div>
-                    <h1 className='text-white text-xl md:text-2xl uppercase font-bold'>Touring Sri</h1>
+                    <h1 className='text-white text-xl md:text-2xl uppercase font-bold'>Go Ceylon</h1>
                 </div>
 
                 {/* Nav Links */}

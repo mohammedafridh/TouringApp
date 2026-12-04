@@ -48,7 +48,7 @@ const Footer = () => {
             {/* bottom section */}
             <div className='w-[80%] mx-auto border-t mt-8 pt-8 text-gray-600 flex flex-col md:flex-row items-center
         justify-between text-sm'>
-                <p className='text-center md:text-left'>&copy; 2026 Touring Sri. All rights reserved</p>
+                <p className='text-center md:text-left'>&copy; 2026 Go Ceylon. All rights reserved</p>
                 <div className='flex space-x-4 items-center mt-4 md:mt-0'>
                     <span> Social :</span>
                     <Link href="#" className='text-gray-500 hover:text-gray-800'><FaWhatsapp /></Link>
