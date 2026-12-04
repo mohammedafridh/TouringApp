@@ -62,7 +62,7 @@ const SignInCard = ({ closeSignInCard }: Props) => {
             }
             reset(initialValues);
             await refreshUser();
-            router.push('/')
+            router.back()
             toast.success('Login successful!');
         } catch (error) {
             console.error('Login error:', error);
