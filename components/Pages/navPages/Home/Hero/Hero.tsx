@@ -11,7 +11,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 
 const SearchSchema = zod
     .object({
-        name: zod.string().min(1, 'Name is required'),
+        location: zod.string().min(1, 'Location'),
         startDate: zod.string().min(1, 'Start Date is required'),
         endDate: zod.string().min(1, 'End Date is required'),
         guests: zod.number().min(1, 'Guests is required'),
@@ -29,7 +29,7 @@ const Hero = () => {
     const router = useRouter()
 
     const initialValues = {
-        name: '',
+        location: '',
         startDate: '',
         endDate: '',
         guests: 0,
@@ -44,7 +44,7 @@ const Hero = () => {
 
     const onSubmit = async (data: SearchFormValues) => {
         const params = new URLSearchParams({
-            name: data.name,
+            location: data.location,
             startDate: data.startDate,
             endDate: data.endDate,
             guests: String(data.guests),

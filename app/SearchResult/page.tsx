@@ -3,7 +3,7 @@ import React, { Suspense } from 'react';
 
 type Props = {
   searchParams: Promise<{
-    name?: string;
+    location?: string;
     startDate?: string;
     endDate?: string;
     guests?: string;
@@ -15,7 +15,7 @@ const SearchResultContent = async ({ searchParams }: Props) => {
   const params = await searchParams;
 
   const searchValues = {
-    name: params.name ?? '',
+    location: params.location ?? '',
     startDate: params.startDate ?? '',
     endDate: params.endDate ?? '',
     guests: Number(params.guests ?? 1),

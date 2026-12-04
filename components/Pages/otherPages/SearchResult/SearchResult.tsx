@@ -8,7 +8,7 @@ import { searchCardData } from '@/data/data';
 import { useAuth } from '@/context/AuthContext';
 
 type SearchValues = {
-  name: string;
+  location: string;
   startDate: string;
   endDate: string;
   guests: number;
@@ -52,13 +52,22 @@ const SearchResult = ({ searchValues }: Props) => {
         {/* Text container */}
         <div className='w-[80%] mx-auto space-y-4 pt-20'>
           <div>
-            <h1 className='text-xl sm:text-3xl font-bold text-blue-950'>Welcome {isAuthenticated ? user?.name : searchValues.name}</h1>
+            <h1 className='text-xl sm:text-3xl font-bold text-blue-950'>Welcome {isAuthenticated ? user?.name : ''}</h1>
             <p className='text-gray-700 mt-1 font-medium sm:text-base text-sm'>Here are your necessary details</p>
           </div>
 
           {/* Search Details */}
-          <div className='bg-blue-100 py-2 px-2 rounded-sm grid grid-cols-1 md:grid-cols-[max-content_max-content] w-fit gap-2 items-center'>
-            <div className='flex items-center space-x-4 px-4 w-fit md:border-r-1 border-gray-400'>
+<div className='flex w-fit flex-col gap-3 rounded-sm bg-blue-100 px-2 py-2 lg:flex-row lg:items-center lg:gap-0 lg:divide-x lg:divide-gray-400'>
+             <div className='flex items-center space-x-4 px-4 w-fit xl:border-r-1 border-gray-400'>
+              <FaCalendarWeek className='text-blue-600 w-4 h-4' />
+              <div>
+                <p className='text-xs md:text-sm text-gray-700 font-normal'>Location</p>
+                <div className='flex gap-2 items-center'>
+                  <p className='text-xs md:text-sm font-bold'>{searchValues.location} </p>
+                </div>
+              </div>
+            </div>
+            <div className='flex items-center space-x-4 px-4 w-fit xl:border-r-1 border-gray-400'>
               <FaCalendarWeek className='text-blue-600 w-4 h-4' />
               <div>
                 <p className='text-xs md:text-sm text-gray-700 font-normal'>Travel Date</p>
@@ -78,13 +87,13 @@ const SearchResult = ({ searchValues }: Props) => {
             </div>
           </div>
 
-          <p className='mt-8 lg:text-sm xl:text-base text-xs font-semibold'>Below are the available options for you. Select one and proceed your booking</p>
+          <p className='mt-8 lg:text-sm xl:text-base text-xs font-semibold'>Below are the available options for you to {searchValues.location}. Select one and proceed your booking</p>
         </div>
       </div>
 
       <div className='w-[80%] mx-auto mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8'>
         {searchCardData.map((search, index) => (
-          <div key={index}>
+          <div key={index} data-aos="fade-right" data-aos-anchor-placement="top-center" data-aos-delay={`${index*100}`}>
             <SearchCard data={search} isAuthenticated={isAuthenticated} />
           </div>
         ))}

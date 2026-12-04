@@ -25,9 +25,9 @@ export const destinationData = [
   },
   {
     id: 5,
-    image: "/images/Sigiriya.jpeg",
-    location: "Dambulla",
-    travellers: "100,000"
+    image: "/images/matara.jpg",
+    location: "Matara",
+    travellers: "150,000"
   }
 ]
 

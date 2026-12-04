@@ -45,7 +45,7 @@ const MobileNav = ({ showNav, closeNav, user, isAuthenticated,logout }: Props) =
             <div className={`fixed ${viewNav} bg-rose-900 w-[80%] sm:w-[60%] justify-center flex flex-col transform transition-all duration-500
         delay-300 h-full z-[1050] text-white space-y-6`}>
                 {navLinks.map((links) => {
-                    return <Link key={links.id} href={links.url}>
+                    return <Link key={links.id} href={links.url} onClick={closeNav}>
                         <p className='text-white w-fit text-[20px] ml-12 border-b-[1.5px] pb-1 border-white sm:text=[30px]'>{links.label}</p>
                     </Link>
                 })}

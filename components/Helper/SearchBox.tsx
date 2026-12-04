@@ -4,19 +4,6 @@ import { FaUserGroup } from 'react-icons/fa6'
 import { useFormContext } from "react-hook-form"
 import { FieldError } from './FieldError'
 
-
-// export type SearchValues = {
-//     name: string
-//     startDate: string
-//     endDate: string
-//     guests: string
-// }
-
-// type SearchBoxProps = {
-//     values: SearchValues
-//     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
-// }
-
 const SearchBox = () => {
 
     const { register, formState: { errors } } = useFormContext()
@@ -28,12 +15,12 @@ const SearchBox = () => {
             <div className='flex items-center space-x-4 w-full'>
                 <FaMap className='text-blue-600 w-6 h-6 shrink-0' />
                 <div className='min-w-0 flex-1'>
-                    <p className='text-lg font-medium mb-[0.2rem]'>Name<span className='text-rose-600'>*</span></p>
-                    <input {...register("name")}
+                    <p className='text-lg font-medium mb-[0.2rem]'>Location<span className='text-rose-600'>*</span></p>
+                    <input {...register("location")}
                         type="text"
-                        placeholder='Enter your name?'
+                        placeholder='Enter Location?'
                         className='border-none outline-none w-full' />
-                    <FieldError message={errors.name?.message as string} />
+                    <FieldError message={errors.location?.message as string} />
                 </div>
             </div>
 
